@@ -43,3 +43,7 @@ build/
 
 # sql-forge-test 运行时 H2 file-based 数据目录
 /sql-forge-test/sql-forge-test/
+
+# 已废弃模块目录（2026-10-12 JDK 25 升级时清理；模块拆分前残留 target/ui 文件）
+/sql-forge-calcite/
+/sql-forge-console/
