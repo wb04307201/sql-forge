@@ -51,16 +51,16 @@
     </modules>
 
     <properties>
-        <maven.compiler.source>17</maven.compiler.source>
-        <maven.compiler.target>17</maven.compiler.target>
+        <maven.compiler.release>25</maven.compiler.release>
+        <maven.compiler.proc>full</maven.compiler.proc>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <spring-boot.version>3.5.14</spring-boot.version>
+        <spring-boot.version>4.1.1</spring-boot.version>
         <lombok.version>1.18.46</lombok.version>
         <jakarta.version>3.2.0</jakarta.version>
-        <jsqlparser.version>5.3</jsqlparser.version>
+        <jsqlparser.version>5.4</jsqlparser.version>
         <mvel2.version>2.5.2.Final</mvel2.version>
-        <calcite.version>1.41.0</calcite.version>
-        <spring-ai.version>1.1.8</spring-ai.version>
+        <calcite.version>1.42.0</calcite.version>
+        <spring-ai.version>2.0.1</spring-ai.version>
         <playwright.version>1.50.0</playwright.version>
     </properties>
 
@@ -118,10 +118,8 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.15.0</version>
+                <version>3.16.0</version>
                 <configuration>
-                    <source>17</source>
-                    <target>17</target>
                     <encoding>UTF-8</encoding>
                     <annotationProcessorPaths>
                         <path>
