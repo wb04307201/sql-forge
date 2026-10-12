@@ -73,6 +73,15 @@
         </resources>
         <plugins>
             <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <!-- @Tag("chaos") 测试（PerformanceBaselineTest 等）是 nightly 性能基线，
+                         不在默认 mvn test 阶段跑。运行：mvn test -Dgroups=chaos -->
+                    <excludedGroups>chaos</excludedGroups>
+                </configuration>
+            </plugin>
+            <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
                 <version>${spring-boot.version}</version>

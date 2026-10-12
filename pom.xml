@@ -58,10 +58,10 @@
         <lombok.version>1.18.46</lombok.version>
         <jakarta.version>3.2.0</jakarta.version>
         <jsqlparser.version>5.4</jsqlparser.version>
-        <mvel2.version>2.5.2.Final</mvel2.version>
+        <mvel2.version>2.5.4.Final</mvel2.version>
         <calcite.version>1.42.0</calcite.version>
         <spring-ai.version>2.0.1</spring-ai.version>
-        <playwright.version>1.50.0</playwright.version>
+        <playwright.version>1.63.0</playwright.version>
     </properties>
 
     <dependencyManagement>
