@@ -242,7 +242,7 @@ public class TemplateService {
      */
     private URI buildUri(String baseUrl, String path, Map<String, String> params) {
         org.springframework.web.util.UriComponentsBuilder b =
-                org.springframework.web.util.UriComponentsBuilder.fromHttpUrl(baseUrl + path);
+                org.springframework.web.util.UriComponentsBuilder.fromUri(URI.create(baseUrl + path));
         if (params != null) {
             params.forEach((k, v) -> b.queryParamIfPresent(k,
                     java.util.Optional.ofNullable(v).filter(s -> !s.isEmpty())));
