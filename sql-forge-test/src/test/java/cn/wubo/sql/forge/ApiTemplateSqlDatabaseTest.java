@@ -2,7 +2,6 @@ package cn.wubo.sql.forge;
 
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.http.HttpHeaders;
@@ -20,11 +19,12 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 @ActiveProfiles("test")
 public class ApiTemplateSqlDatabaseTest {
 
-    @Autowired
-    private RestClient.Builder restClientBuilder;
-
     @LocalServerPort
     private int port;
+
+    private RestClient newClient(String baseUrl) {
+        return RestClient.builder().baseUrl(baseUrl).build();
+    }
 
     @Test
     void test() {
@@ -39,12 +39,13 @@ SELECT * FROM users WHERE 1=1
 """);
 
         String baseUrl = "http://localhost:" + port;
-        RestClient restClient = restClientBuilder.baseUrl(baseUrl).build();
+        RestClient restClient = newClient(baseUrl);
 
         // 创建带请求头的 PUT 请求
         HttpHeaders headers = new HttpHeaders();
         headers.set("Content-Type", "application/json");
         headers.set("X-Request-Source", "test");
+        headers.set("X-Api-Key", "test-api-key");
 
         Boolean responsePut = restClient.put()
                 .uri("/sql/forge/api/template/sql")
@@ -57,6 +58,7 @@ SELECT * FROM users WHERE 1=1
 
         List responseExecute = restClient.post()
                 .uri("/sql/forge/api/template/sql/ApiTemplateDatabaseTest")
+                .headers(h -> h.set("X-Api-Key", "test-api-key"))
                 .body(Map.of("name", "alice", "ids", List.of(
                         "550e8400-e29b-41d4-a716-446655440000",
                         "550e8400-e29b-41d4-a716-446655440001",

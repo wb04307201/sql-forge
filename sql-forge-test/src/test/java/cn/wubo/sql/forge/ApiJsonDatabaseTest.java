@@ -8,7 +8,6 @@ import cn.wubo.sql.forge.record.base.Page;
 import cn.wubo.sql.forge.record.base.Where;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.test.context.ActiveProfiles;
@@ -24,11 +23,12 @@ import static org.junit.jupiter.api.Assertions.assertNotEquals;
 @ActiveProfiles("test")
 public class ApiJsonDatabaseTest {
 
-    @Autowired
-    private RestClient.Builder restClientBuilder;
-
     @LocalServerPort
     private int port;
+
+    private RestClient newClient(String baseUrl) {
+        return RestClient.builder().baseUrl(baseUrl).build();
+    }
 
     @Test
     void testSelect() {
@@ -53,9 +53,10 @@ public class ApiJsonDatabaseTest {
 
 
         String baseUrl = "http://localhost:" + port;
-        RestClient restClient = restClientBuilder.baseUrl(baseUrl).build();
+        RestClient restClient = newClient(baseUrl);
         List response = restClient.post()
                 .uri("/sql/forge/api/json/select/orders")
+                .header("X-Api-Key", "test-api-key")
                 .body(select)
                 .retrieve()
                 .body(List.class);
@@ -87,9 +88,10 @@ public class ApiJsonDatabaseTest {
 
 
         String baseUrl = "http://localhost:" + port;
-        RestClient restClient = restClientBuilder.baseUrl(baseUrl).build();
+        RestClient restClient = newClient(baseUrl);
         SelectPageResult response = restClient.post()
                 .uri("/sql/forge/api/json/selectPage/orders")
+                .header("X-Api-Key", "test-api-key")
                 .body(select)
                 .retrieve()
                 .body(SelectPageResult.class);
@@ -121,9 +123,10 @@ public class ApiJsonDatabaseTest {
         );
 
         String baseUrl = "http://localhost:" + port;
-        RestClient restClient = restClientBuilder.baseUrl(baseUrl).build();
+        RestClient restClient = newClient(baseUrl);
         List response = restClient.post()
                 .uri("/sql/forge/api/json/insert/users")
+                .header("X-Api-Key", "test-api-key")
                 .body(insert)
                 .retrieve()
                 .body(List.class);
@@ -149,6 +152,7 @@ public class ApiJsonDatabaseTest {
 
         response = restClient.post()
                 .uri("/sql/forge/api/json/update/users")
+                .header("X-Api-Key", "test-api-key")
                 .body(update)
                 .retrieve()
                 .body(List.class);
@@ -171,6 +175,7 @@ public class ApiJsonDatabaseTest {
 
         response = restClient.post()
                 .uri("/sql/forge/api/json/delete/users")
+                .header("X-Api-Key", "test-api-key")
                 .body(delete)
                 .retrieve()
                 .body(List.class);
