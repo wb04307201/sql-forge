@@ -35,11 +35,11 @@
             <groupId>com.microsoft.playwright</groupId>
             <artifactId>playwright</artifactId>
         </dependency>
-        <!-- httpclient5：连接池支持（Round 5 R5-3） -->
+        <!-- httpclient5：连接池支持（Round 5 R5-3）。Boot 4 launcher 需要所有 import 的类都在 classpath，
+             否则 main class 自省失败；保留运行时降级逻辑（isClassPresent 检测），但声明为 compile。 -->
         <dependency>
             <groupId>org.apache.httpcomponents.client5</groupId>
             <artifactId>httpclient5</artifactId>
-            <optional>true</optional>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
