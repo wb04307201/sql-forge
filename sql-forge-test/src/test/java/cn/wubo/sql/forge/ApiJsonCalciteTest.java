@@ -13,10 +13,9 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.web.client.TestRestTemplate;
 import org.springframework.boot.test.web.server.LocalServerPort;
-import org.springframework.http.ResponseEntity;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.web.client.RestClient;
 
 import java.util.*;
 
@@ -30,7 +29,7 @@ import static org.junit.jupiter.api.Assertions.assertNotEquals;
 public class ApiJsonCalciteTest {
 
     @Autowired
-    private TestRestTemplate restTemplate;
+    private RestClient.Builder restClientBuilder;
     @BeforeAll
     static void setUp() {
         CalciteHelp.init();
@@ -61,13 +60,17 @@ public class ApiJsonCalciteTest {
 
 
         String baseUrl = "http://localhost:" + port;
-        ResponseEntity<List> response = restTemplate.postForEntity(
-                baseUrl + "/sql/forge/api/json/select/MYSQL.student as student?executorName=calcite",
+        RestClient restClient = restClientBuilder.baseUrl(baseUrl).build();
+        List response = restClientPost(restClient,
+                "/sql/forge/api/json/select/MYSQL.student as student?executorName=calcite",
                 select,
-                List.class
-        );
+                List.class);
 
-        assertNotEquals(null, response.getBody());
-        assertEquals(7, response.getBody().size());
+        assertNotEquals(null, response);
+        assertEquals(7, response.size());
+    }
+
+    private static <T> T restClientPost(RestClient client, String uri, Object body, Class<T> responseType) {
+        return client.post().uri(uri).body(body).retrieve().body(responseType);
     }
 }

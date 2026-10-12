@@ -5,19 +5,16 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.web.client.TestRestTemplate;
 import org.springframework.boot.test.web.server.LocalServerPort;
-import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpMethod;
-import org.springframework.http.ResponseEntity;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.web.client.RestClient;
 
 import java.util.List;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 @Slf4j
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
@@ -26,7 +23,7 @@ import static org.junit.jupiter.api.Assertions.assertNotEquals;
 public class ApiTemplateSqlCalciteTest {
 
     @Autowired
-    private TestRestTemplate restTemplate;
+    private RestClient.Builder restClientBuilder;
 
     @LocalServerPort
     private int port;
@@ -47,30 +44,29 @@ group by student.name
 """);
 
         String baseUrl = "http://localhost:" + port;
+        RestClient restClient = restClientBuilder.baseUrl(baseUrl).build();
 
-        // 创建带请求头的PUT请求
+        // 创建带请求头的 PUT 请求
         HttpHeaders headers = new HttpHeaders();
         headers.set("Content-Type", "application/json");
         headers.set("X-Request-Source", "test");
 
-        HttpEntity<TemplateSql> requestPutEntity = new HttpEntity<>(template, headers);
+        Boolean responsePut = restClient.put()
+                .uri("/sql/forge/api/template/sql")
+                .headers(h -> h.addAll(headers))
+                .body(template)
+                .retrieve()
+                .body(Boolean.class);
 
-        ResponseEntity<Boolean> responsePut = restTemplate.exchange(
-                baseUrl + "/sql/forge/api/template/sql",
-                HttpMethod.PUT,
-                requestPutEntity,
-                Boolean.class
-        );
+        assertEquals(Boolean.TRUE, responsePut);
 
-        assertEquals(Boolean.TRUE, responsePut.getBody());
+        List responseExecute = restClient.post()
+                .uri("/sql/forge/api/template/sql/ApiTemplateCalciteTest")
+                .body(Map.of("ids", List.of(1, 2, 3, 4, 5, 6, 7)))
+                .retrieve()
+                .body(List.class);
 
-        ResponseEntity<List> responseExecute = restTemplate.postForEntity(
-                baseUrl + "/sql/forge/api/template/sql/ApiTemplateCalciteTest",
-                Map.of("ids", List.of(1, 2, 3, 4, 5, 6, 7)),
-                List.class
-        );
-
-        assertNotEquals(null, responseExecute.getBody());
-        assertEquals(7, responseExecute.getBody().size());
+        assertNotNull(responseExecute);
+        assertEquals(7, responseExecute.size());
     }
 }
