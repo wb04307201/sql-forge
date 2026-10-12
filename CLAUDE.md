@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-SQL Forge is a Java 17+ Spring Boot 3 library providing database operations, cross-database federated queries (via Apache Calcite), JSON-based CRUD APIs, SQL template engine, Amis low-code integration, and MCP (Model Context Protocol) server for AI tool integration. Published to Maven Central.
+SQL Forge is a Java 25+ Spring Boot 4 library providing database operations, cross-database federated queries (via Apache Calcite), JSON-based CRUD APIs, SQL template engine, Amis low-code integration, and MCP (Model Context Protocol) server for AI tool integration. Published to Maven Central.
 
 ## Module Architecture
 
@@ -116,14 +116,20 @@ sql:
 
 ### Key Dependencies
 
-- **Spring Boot** 3.5.14 (managed via BOM)
-- **Spring AI** 1.1.8 — MCP tool annotations (`@Tool`, `@ToolParam`) in `sql-forge-mcp`
-- **Apache Calcite** 1.41.0 — cross-database federated queries
-- **JSqlParser** 5.3 — SQL parsing
+- **Spring Boot** 4.1.1 (managed via BOM, requires Java 25+)
+- **Spring AI** 2.0.1 — MCP tool annotations (`@Tool`, `@ToolParam`) in `sql-forge-mcp`
+- **Apache Calcite** 1.42.0 — cross-database federated queries
+- **JSqlParser** 5.4 — SQL parsing
 - **Enjoy** 5.2.5 — SQL template engine (conditional logic, loops via `#{var}`, `<if>`, `<foreach>`)
 - **MVEL2** 2.5.2 — expression evaluation
 - **Jakarta Persistence API** 3.2.0 — `@Id`, `@Table`, `@Column` annotations for entities
 - **Lombok** 1.18.46
+- **Jackson 3** (`tools.jackson.*`) — Spring Boot 4 default JSON; Jackson 2 `jackson-annotations:2.21` kept as compat layer
+- **Maven Compiler Plugin** 3.16.0 — required for JDK 25 (`<maven.compiler.release>25</maven.compiler.release>`)
+
+### Auto-configuration Registration
+
+Spring Boot 4 已废弃 `META-INF/spring.factories` 中的 `org.springframework.boot.autoconfigure.EnableAutoConfiguration=` 注册项。所有 auto-config 类必须注册到 `META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports`(每行一个全限定类名)。`spring.factories` 中其它用途(`EnvironmentPostProcessor`、`FailureAnalyzer` 等)保留。
 
 ## Build & Development Commands
 
