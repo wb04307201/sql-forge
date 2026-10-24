@@ -73,7 +73,7 @@ public class MetadataService {
             @ToolParam(description = "表类型", required = false) String tableType
     ) {
         return support.withCtx(systemName, ctx -> {
-            URI uri = UriComponentsBuilder.fromHttpUrl(ctx.baseUrl() + Constant.GET_METADATA_TABLE_DEFINITIONS_URL)
+            URI uri = UriComponentsBuilder.fromUri(URI.create(ctx.baseUrl() + Constant.GET_METADATA_TABLE_DEFINITIONS_URL))
                     .queryParamIfPresent("tableType", Optional.ofNullable(tableType).filter(s -> !s.isBlank()))
                     .queryParam("tableName", tableName)
                     .queryParamIfPresent("catalog", Optional.ofNullable(catalog).filter(s -> !s.isBlank()))
@@ -207,7 +207,7 @@ public class MetadataService {
                 String tn = String.valueOf(t.get("tableName"));
                 String tt = String.valueOf(t.get("tableType"));
                 List<Map<String, Object>> def = restClient.get()
-                        .uri(UriComponentsBuilder.fromHttpUrl(ctx.baseUrl() + Constant.GET_METADATA_TABLE_DEFINITIONS_URL)
+                        .uri(UriComponentsBuilder.fromUri(URI.create(ctx.baseUrl() + Constant.GET_METADATA_TABLE_DEFINITIONS_URL))
                                 .queryParam("tableName", tn)
                                 .queryParamIfPresent("tableType", Optional.ofNullable(tt).filter(s -> !s.isBlank()))
                                 .build().toUri())

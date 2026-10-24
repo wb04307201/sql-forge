@@ -10,7 +10,7 @@
 [![star](https://gitee.com/wb04307201/sql-forge/badge/star.svg?theme=dark)](https://gitee.com/wb04307201/sql-forge)
 [![star](https://img.shields.io/github/stars/wb04307201/sql-forge)](https://github.com/wb04307201/sql-forge)
 [![star](https://gitcode.com/wb04307201/sql-forge/star/badge.svg)](https://gitcode.com/wb04307201/sql-forge/overview)
-![License](https://img.shields.io/badge/License-Apache2.0-blue.svg) ![JDK](https://img.shields.io/badge/JDK-17+-green.svg) ![SpringBoot](https://img.shields.io/badge/Spring%20Boot-3+-green.svg)
+![License](https://img.shields.io/badge/License-Apache2.0-blue.svg) ![JDK](https://img.shields.io/badge/JDK-25+-green.svg) ![SpringBoot](https://img.shields.io/badge/Spring%20Boot-4+-green.svg)
 
 <table style="width: 100%; table-layout: fixed; border-collapse: collapse;">
   <tr>
@@ -40,46 +40,22 @@
       <img src="docs/img_1.png" alt="Spring AI LoomAgent 控制台" style="width: 100%" />
     </td>
   </tr>
-  <tr>
-    <td style="padding: 0 10px; border: none; text-align: center;font-weight: bold;" colspan="12">
-      使用MCP对接智能体
-    </td>
-  </tr>
-  <tr>
-    <td style="padding: 0 10px; border: none; text-align: center;font-weight: bold;" colspan="6">
-      一句话出报告
-    </td>
-    <td style="padding: 0 10px; border: none; text-align: center;font-weight: bold;" colspan="6">
-      一句话出CRUD
-    </td>
-  </tr>
-  <tr>
-    <td style="padding: 0 10px; border: none; text-align: center;" colspan="3">
-      <img src="docs/java-brain-nl2sql.png" alt="Java Brain 自然语言SQL" style="width: 100%" />
-    </td>
-    <td style="padding: 0 10px; border: none; text-align: center;" colspan="3">
-      <img src="docs/java-brain-nl2sql-report.png" alt="Java Brain 自然语言SQL报告" style="width: 100%" />
-    </td>
-    <td style="padding: 0 10px; border: none; text-align: center;" colspan="3">
-      <img src="docs/java-brain-nl2crud.png" alt="Java Brain 自然语言CRUD" style="width: 100%" />
-    </td>
-    <td style="padding: 0 10px; border: none; text-align: center;" colspan="3">
-      <img src="docs/java-brain-nl2crud-page.png" alt="Java Brain 自然语言CRUD页面" style="width: 100%" />
-    </td>
-  </tr>
-  <tr>
-    <td style="padding: 0 10px; border: none; text-align: center;font-weight: bold;" colspan="6">
-      智能体：灵梭<br/>
-      <a href="https://gitee.com/wb04307201/spring-ai-loom-agent">Gitee</a> |
-      <a href="https://github.com/wb04307201/spring-ai-loom-agent">GitHub</a>
-    </td>
-    <td style="padding: 0 10px; border: none; text-align: center;font-weight: bold;" colspan="6">
-      示例：JavaBrain<br/>
-      <a href="https://gitee.com/wb04307201/java-brain">Gitee</a> |
-      <a href="https://github.com/wb04307201/java-brain">GitHub</a>
-    </td>
-  </tr>
 </table>
+
+---
+
+## 功能特性
+
+- **JSON CRUD API** — 用 JSON 描述条件即可完成增删改查、分页、多表 JOIN，前端无需编写后端代码
+- **类型安全 Entity 操作** — Lambda 引用字段，编译期检查，链式 `select/insert/update/delete/save`
+- **SQL 模板引擎** — Enjoy 语法支持 `<if>` 条件分支、`<foreach>` 循环、`#{var}` 变量绑定，动态生成复杂 SQL
+- **跨库联邦查询** — 基于 Apache Calcite，一条 SQL 联合查询 MySQL、PostgreSQL 等异构数据源
+- **Amis 低代码页面** — JSON Schema 即页面，配合 JSON CRUD / SQL 模板 API 快速搭建 Web 界面
+- **Web Console 可视化控制台** — 元数据浏览、SQL / JSON API / 模板 / 页面调试一站式完成
+- **内置认证授权** — Session 登录 + ApiKey 双通道，用户—角色—页面 三级授权
+- **MCP AI 集成** — 自然语言生成 CRUD、报表与页面，支持 Claude Code、Cursor 等 MCP 客户端
+- **灵活扩展点** — 自定义执行器、Record 执行前切面（加密 / 审计 / 自动时间戳）、模板与用户存储持久化
+- **按需引入** — 三个 Starter 各司其职，基础 / 跨库 / Web 能力自由组合
 
 ---
 
@@ -94,21 +70,21 @@
 <dependency>
     <groupId>io.github.wb04307201</groupId>
     <artifactId>sql-forge-spring-boot-starter</artifactId>
-    <version>1.6.3</version>
+    <version>1.7.0</version>
 </dependency>
 
 <!-- Calcite 跨库联邦查询（可选） -->
 <dependency>
     <groupId>io.github.wb04307201</groupId>
     <artifactId>sql-forge-calcite-spring-boot-starter</artifactId>
-    <version>1.6.3</version>
+    <version>1.7.0</version>
 </dependency>
 
 <!-- Amis 模板 + Web Console（可选） -->
 <dependency>
     <groupId>io.github.wb04307201</groupId>
     <artifactId>sql-forge-web-spring-boot-starter</artifactId>
-    <version>1.6.3</version>
+    <version>1.7.0</version>
 </dependency>
 ```
 
@@ -1044,7 +1020,7 @@ MCP 服务按规范把能力分到三类原语（**29 个 Tool** + **5 个 Resou
     "sql-forge-mcp": {
       "command": "jbang.cmd",
       "args": [
-        "io.github.wb04307201:sql-forge-mcp:1.6.3",
+        "io.github.wb04307201:sql-forge-mcp:1.7.0",
         "--sql.forge.mcp.systems[0].name=订单系统",
         "--sql.forge.mcp.systems[0].url=http://localhost:8081",
         "--sql.forge.mcp.systems[0].description=订单系统，包含系统表：用户、角色、字典等，业务表：商品、订单、支付记录、用户地址、库存、订单物流、商品分类、商品评价等",
@@ -1065,7 +1041,7 @@ MCP 服务按规范把能力分到三类原语（**29 个 Tool** + **5 个 Resou
     "sql-forge-mcp": {
       "command": "jbang.cmd",
       "args": [
-        "io.github.wb04307201:sql-forge-mcp:1.6.3",
+        "io.github.wb04307201:sql-forge-mcp:1.7.0",
         "--sql.forge.mcp.systems[0].name=订单系统",
         "--sql.forge.mcp.systems[0].url=http://localhost:8081",
         "--sql.forge.mcp.systems[0].description=订单系统",

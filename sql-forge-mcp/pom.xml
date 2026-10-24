@@ -35,11 +35,11 @@
             <groupId>com.microsoft.playwright</groupId>
             <artifactId>playwright</artifactId>
         </dependency>
-        <!-- httpclient5：连接池支持（Round 5 R5-3） -->
+        <!-- httpclient5：连接池支持（Round 5 R5-3）。Boot 4 launcher 需要所有 import 的类都在 classpath，
+             否则 main class 自省失败；保留运行时降级逻辑（isClassPresent 检测），但声明为 compile。 -->
         <dependency>
             <groupId>org.apache.httpcomponents.client5</groupId>
             <artifactId>httpclient5</artifactId>
-            <optional>true</optional>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -72,21 +72,13 @@
             </resource>
         </resources>
         <plugins>
-            <!-- 显式锁定 JDK 17 编译：用 release 而非 source/target，禁止 17 之后才有的 API -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.15.0</version>
+                <artifactId>maven-surefire-plugin</artifactId>
                 <configuration>
-                    <release>17</release>
-                    <encoding>UTF-8</encoding>
-                    <annotationProcessorPaths>
-                        <path>
-                            <groupId>org.projectlombok</groupId>
-                            <artifactId>lombok</artifactId>
-                            <version>${lombok.version}</version>
-                        </path>
-                    </annotationProcessorPaths>
+                    <!-- @Tag("chaos") 测试（PerformanceBaselineTest 等）是 nightly 性能基线，
+                         不在默认 mvn test 阶段跑。运行：mvn test -Dgroups=chaos -->
+                    <excludedGroups>chaos</excludedGroups>
                 </configuration>
             </plugin>
             <plugin>

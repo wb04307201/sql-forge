@@ -11,12 +11,10 @@ import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.web.client.TestRestTemplate;
 import org.springframework.boot.test.web.server.LocalServerPort;
-import org.springframework.http.ResponseEntity;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.web.client.RestClient;
 
 import java.util.*;
 
@@ -29,15 +27,21 @@ import static org.junit.jupiter.api.Assertions.assertNotEquals;
 @ExtendWith(CalciteCondition.class)
 public class ApiJsonCalciteTest {
 
-    @Autowired
-    private TestRestTemplate restTemplate;
+    @LocalServerPort
+    private int port;
+
+    private RestClient newClient(String baseUrl) {
+        return RestClient.builder().baseUrl(baseUrl).build();
+    }
+
+    private static <T> T restClientPost(RestClient client, String uri, Object body, Class<T> responseType) {
+        return client.post().uri(uri).body(body).retrieve().body(responseType);
+    }
+
     @BeforeAll
     static void setUp() {
         CalciteHelp.init();
     }
-
-    @LocalServerPort
-    private int port;
 
     @Test
     void testSelect() {
@@ -61,13 +65,13 @@ public class ApiJsonCalciteTest {
 
 
         String baseUrl = "http://localhost:" + port;
-        ResponseEntity<List> response = restTemplate.postForEntity(
-                baseUrl + "/sql/forge/api/json/select/MYSQL.student as student?executorName=calcite",
+        RestClient restClient = newClient(baseUrl);
+        List response = restClientPost(restClient,
+                "/sql/forge/api/json/select/MYSQL.student as student?executorName=calcite",
                 select,
-                List.class
-        );
+                List.class);
 
-        assertNotEquals(null, response.getBody());
-        assertEquals(7, response.getBody().size());
+        assertNotEquals(null, response);
+        assertEquals(7, response.size());
     }
 }
