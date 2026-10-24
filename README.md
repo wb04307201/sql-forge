@@ -10,7 +10,7 @@
 [![star](https://gitee.com/wb04307201/sql-forge/badge/star.svg?theme=dark)](https://gitee.com/wb04307201/sql-forge)
 [![star](https://img.shields.io/github/stars/wb04307201/sql-forge)](https://github.com/wb04307201/sql-forge)
 [![star](https://gitcode.com/wb04307201/sql-forge/star/badge.svg)](https://gitcode.com/wb04307201/sql-forge/overview)
-![License](https://img.shields.io/badge/License-Apache2.0-blue.svg) ![JDK](https://img.shields.io/badge/JDK-17+-green.svg) ![SpringBoot](https://img.shields.io/badge/Spring%20Boot-3+-green.svg)
+![License](https://img.shields.io/badge/License-Apache2.0-blue.svg) ![JDK](https://img.shields.io/badge/JDK-25+-green.svg) ![SpringBoot](https://img.shields.io/badge/Spring%20Boot-4+-green.svg)
 
 <table style="width: 100%; table-layout: fixed; border-collapse: collapse;">
   <tr>
@@ -40,46 +40,22 @@
       <img src="docs/img_1.png" alt="Spring AI LoomAgent Console" style="width: 100%" />
     </td>
   </tr>
-  <tr>
-    <td style="padding: 0 10px; border: none; text-align: center;font-weight: bold;" colspan="12">
-      Using MCP to Connect AI Agents
-    </td>
-  </tr>
-  <tr>
-    <td style="padding: 0 10px; border: none; text-align: center;font-weight: bold;" colspan="6">
-      One-Sentence Report
-    </td>
-    <td style="padding: 0 10px; border: none; text-align: center;font-weight: bold;" colspan="6">
-      One-Sentence CRUD
-    </td>
-  </tr>
-  <tr>
-    <td style="padding: 0 10px; border: none; text-align: center;" colspan="3">
-      <img src="docs/java-brain-nl2sql.png" alt="Java Brain Natural Language SQL" style="width: 100%" />
-    </td>
-    <td style="padding: 0 10px; border: none; text-align: center;" colspan="3">
-      <img src="docs/java-brain-nl2sql-report.png" alt="Java Brain Natural Language SQL Report" style="width: 100%" />
-    </td>
-    <td style="padding: 0 10px; border: none; text-align: center;" colspan="3">
-      <img src="docs/java-brain-nl2crud.png" alt="Java Brain Natural Language CRUD" style="width: 100%" />
-    </td>
-    <td style="padding: 0 10px; border: none; text-align: center;" colspan="3">
-      <img src="docs/java-brain-nl2crud-page.png" alt="Java Brain Natural Language CRUD Page" style="width: 100%" />
-    </td>
-  </tr>
-  <tr>
-    <td style="padding: 0 10px; border: none; text-align: center;font-weight: bold;" colspan="6">
-      Agent: Loom<br/>
-      <a href="https://gitee.com/wb04307201/spring-ai-loom-agent">Gitee</a> |
-      <a href="https://github.com/wb04307201/spring-ai-loom-agent">GitHub</a>
-    </td>
-    <td style="padding: 0 10px; border: none; text-align: center;font-weight: bold;" colspan="6">
-      Example: JavaBrain<br/>
-      <a href="https://gitee.com/wb04307201/java-brain">Gitee</a> |
-      <a href="https://github.com/wb04307201/java-brain">GitHub</a>
-    </td>
-  </tr>
 </table>
+
+---
+
+## Features
+
+- **JSON CRUD API** — describe conditions in JSON for CRUD, pagination, and multi-table joins; no backend code needed
+- **Type-safe Entity operations** — compile-time safe field references via Lambda, chainable `select/insert/update/delete/save`
+- **SQL template engine** — Enjoy syntax with `<if>` conditionals, `<foreach>` loops, and `#{var}` binding for dynamic SQL
+- **Cross-database federated queries** — Apache Calcite-powered, join MySQL, PostgreSQL and other heterogeneous sources in one SQL
+- **Amis low-code pages** — JSON Schema as pages, wired to JSON CRUD / SQL template APIs to build web UIs fast
+- **Web Console** — visual metadata browsing plus SQL / JSON API / template / page debugging in one place
+- **Built-in auth & authorization** — Session login + ApiKey dual channel, user—role—page three-level grants
+- **MCP AI integration** — generate CRUD, reports and pages from natural language; works with Claude Code, Cursor and other MCP clients
+- **Extension points** — custom executors, pre-record aspects (encryption / auditing / auto-timestamps), pluggable template & user storage
+- **Import on demand** — three focused starters; mix core / federation / web capabilities freely
 
 ---
 
@@ -94,21 +70,21 @@ Import the starters you need:
 <dependency>
     <groupId>io.github.wb04307201</groupId>
     <artifactId>sql-forge-spring-boot-starter</artifactId>
-    <version>1.6.3</version>
+    <version>1.7.0</version>
 </dependency>
 
 <!-- Calcite cross-database federated queries (optional) -->
 <dependency>
     <groupId>io.github.wb04307201</groupId>
     <artifactId>sql-forge-calcite-spring-boot-starter</artifactId>
-    <version>1.6.3</version>
+    <version>1.7.0</version>
 </dependency>
 
 <!-- Amis templates + Web Console (optional) -->
 <dependency>
     <groupId>io.github.wb04307201</groupId>
     <artifactId>sql-forge-web-spring-boot-starter</artifactId>
-    <version>1.6.3</version>
+    <version>1.7.0</version>
 </dependency>
 ```
 
@@ -1043,7 +1019,7 @@ Use [jbang](https://www.jbang.dev/) to run the MCP server without local installa
     "sql-forge-mcp": {
       "command": "jbang.cmd",
       "args": [
-        "io.github.wb04307201:sql-forge-mcp:1.6.3",
+        "io.github.wb04307201:sql-forge-mcp:1.7.0",
         "--sql.forge.mcp.systems[0].name=OrderSystem",
         "--sql.forge.mcp.systems[0].url=http://localhost:8081",
         "--sql.forge.mcp.systems[0].description=Order system containing system tables: users, roles, dictionaries, etc. Business tables: products, orders, payment records, user addresses, inventory, order logistics, product categories, product reviews, etc.",
@@ -1064,7 +1040,7 @@ Configure multiple systems to connect one MCP server to several sql-forge backen
     "sql-forge-mcp": {
       "command": "jbang.cmd",
       "args": [
-        "io.github.wb04307201:sql-forge-mcp:1.6.3",
+        "io.github.wb04307201:sql-forge-mcp:1.7.0",
         "--sql.forge.mcp.systems[0].name=OrderSystem",
         "--sql.forge.mcp.systems[0].url=http://localhost:8081",
         "--sql.forge.mcp.systems[0].description=Order system",
