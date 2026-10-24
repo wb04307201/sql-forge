@@ -60,7 +60,7 @@ class CrudPageJourneyTest extends AgentJourneyBaseTest {
         assertNotNull(schemaJson);
         // 用 JSONParser 解析而非字符串匹配（更准确）
         try {
-            com.fasterxml.jackson.databind.ObjectMapper mapper = new com.fasterxml.jackson.databind.ObjectMapper();
+            tools.jackson.databind.ObjectMapper mapper = new tools.jackson.databind.ObjectMapper();
             Map<?, ?> parsed = mapper.readValue(schemaJson, Map.class);
             assertEquals("page", parsed.get("type"));
             Map<?, ?> body = (Map<?, ?>) parsed.get("body");

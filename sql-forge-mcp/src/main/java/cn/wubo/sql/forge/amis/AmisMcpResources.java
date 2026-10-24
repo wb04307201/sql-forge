@@ -1,7 +1,7 @@
 package cn.wubo.sql.forge.amis;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 import io.modelcontextprotocol.server.McpServerFeatures;
 import io.modelcontextprotocol.spec.McpSchema;
 import org.springframework.context.annotation.Bean;
@@ -241,14 +241,14 @@ public class AmisMcpResources {
     private String writeJson(Object obj) {
         try {
             return mapper.writeValueAsString(obj);
-        } catch (JsonProcessingException e) {
+        } catch (JacksonException e) {
             // 序列化失败时退回 toString，保证 Agent 至少能看到对象结构
             Map<String, Object> fallback = new HashMap<>();
             fallback.put("serializeError", e.getOriginalMessage());
             fallback.put("toString", String.valueOf(obj));
             try {
                 return mapper.writeValueAsString(fallback);
-            } catch (JsonProcessingException ex) {
+            } catch (JacksonException ex) {
                 throw new IllegalStateException("无法序列化 Resource payload", ex);
             }
         }

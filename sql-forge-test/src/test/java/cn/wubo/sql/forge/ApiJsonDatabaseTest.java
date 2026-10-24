@@ -8,12 +8,10 @@ import cn.wubo.sql.forge.record.base.Page;
 import cn.wubo.sql.forge.record.base.Where;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.web.client.TestRestTemplate;
 import org.springframework.boot.test.web.server.LocalServerPort;
-import org.springframework.http.ResponseEntity;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.web.client.RestClient;
 
 import java.util.*;
 
@@ -25,11 +23,12 @@ import static org.junit.jupiter.api.Assertions.assertNotEquals;
 @ActiveProfiles("test")
 public class ApiJsonDatabaseTest {
 
-    @Autowired
-    private TestRestTemplate restTemplate;
-
     @LocalServerPort
     private int port;
+
+    private RestClient newClient(String baseUrl) {
+        return RestClient.builder().baseUrl(baseUrl).build();
+    }
 
     @Test
     void testSelect() {
@@ -54,14 +53,16 @@ public class ApiJsonDatabaseTest {
 
 
         String baseUrl = "http://localhost:" + port;
-        ResponseEntity<List> response = restTemplate.postForEntity(
-                baseUrl + "/sql/forge/api/json/select/orders",
-                select,
-                List.class
-        );
+        RestClient restClient = newClient(baseUrl);
+        List response = restClient.post()
+                .uri("/sql/forge/api/json/select/orders")
+                .header("X-Api-Key", "test-api-key")
+                .body(select)
+                .retrieve()
+                .body(List.class);
 
-        assertNotEquals(null, response.getBody());
-        assertEquals(4, response.getBody().size());
+        assertNotEquals(null, response);
+        assertEquals(4, response.size());
     }
 
     @Test
@@ -87,14 +88,16 @@ public class ApiJsonDatabaseTest {
 
 
         String baseUrl = "http://localhost:" + port;
-        ResponseEntity<SelectPageResult> response = restTemplate.postForEntity(
-                baseUrl + "/sql/forge/api/json/selectPage/orders",
-                select,
-                SelectPageResult.class
-        );
+        RestClient restClient = newClient(baseUrl);
+        SelectPageResult response = restClient.post()
+                .uri("/sql/forge/api/json/selectPage/orders")
+                .header("X-Api-Key", "test-api-key")
+                .body(select)
+                .retrieve()
+                .body(SelectPageResult.class);
 
-        assertNotEquals(null, response.getBody());
-        assertEquals(2, response.getBody().rows().size());
+        assertNotEquals(null, response);
+        assertEquals(2, response.rows().size());
     }
 
     @Test
@@ -120,15 +123,17 @@ public class ApiJsonDatabaseTest {
         );
 
         String baseUrl = "http://localhost:" + port;
-        ResponseEntity<List> response = restTemplate.postForEntity(
-                baseUrl + "/sql/forge/api/json/insert/users",
-                insert,
-                List.class
-        );
+        RestClient restClient = newClient(baseUrl);
+        List response = restClient.post()
+                .uri("/sql/forge/api/json/insert/users")
+                .header("X-Api-Key", "test-api-key")
+                .body(insert)
+                .retrieve()
+                .body(List.class);
 
-        assertEquals(1, response.getBody().size());
-        assertEquals(id, ((Map<String, Object>)response.getBody().get(0)).get("ID"));
-        assertEquals("wb04307201@gitee.com", ((Map<String, Object>)response.getBody().get(0)).get("EMAIL"));
+        assertEquals(1, response.size());
+        assertEquals(id, ((Map<String, Object>)response.get(0)).get("ID"));
+        assertEquals("wb04307201@gitee.com", ((Map<String, Object>)response.get(0)).get("EMAIL"));
 
         Update update = new Update(
                 new HashMap<>() {{
@@ -145,15 +150,16 @@ public class ApiJsonDatabaseTest {
                 )
         );
 
-        response = restTemplate.postForEntity(
-                baseUrl + "/sql/forge/api/json/update/users",
-                update,
-                List.class
-        );
+        response = restClient.post()
+                .uri("/sql/forge/api/json/update/users")
+                .header("X-Api-Key", "test-api-key")
+                .body(update)
+                .retrieve()
+                .body(List.class);
 
-        assertEquals(1, response.getBody().size());
-        assertEquals(id, ((Map<String, Object>)response.getBody().get(0)).get("ID"));
-        assertEquals("wb04307201@github.com", ((Map<String, Object>)response.getBody().get(0)).get("EMAIL"));
+        assertEquals(1, response.size());
+        assertEquals(id, ((Map<String, Object>)response.get(0)).get("ID"));
+        assertEquals("wb04307201@github.com", ((Map<String, Object>)response.get(0)).get("EMAIL"));
 
         Delete delete = new Delete(
                 wheres,
@@ -167,12 +173,13 @@ public class ApiJsonDatabaseTest {
                 )
         );
 
-        response = restTemplate.postForEntity(
-                baseUrl + "/sql/forge/api/json/delete/users",
-                delete,
-                List.class
-        );
+        response = restClient.post()
+                .uri("/sql/forge/api/json/delete/users")
+                .header("X-Api-Key", "test-api-key")
+                .body(delete)
+                .retrieve()
+                .body(List.class);
 
-        assertEquals(0, response.getBody().size());
+        assertEquals(0, response.size());
     }
 }

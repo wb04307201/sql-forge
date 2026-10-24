@@ -295,7 +295,7 @@ class EndToEndChainTest {
      */
     private String serialize(Object schema) {
         try {
-            return new com.fasterxml.jackson.databind.ObjectMapper().writeValueAsString(schema);
+            return new tools.jackson.databind.ObjectMapper().writeValueAsString(schema);
         } catch (Exception ex) {
             throw new RuntimeException(ex);
         }

@@ -25,3 +25,5 @@ sql:
     calcite:
       enabled: true
       configuration: classpath:model-test.json
+    api-keys:
+      - test-api-key
